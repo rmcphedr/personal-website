@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 
-const links = [{ label: "Services", href: "/services/" }, { label: "Work", href: "/work/" }, { label: "Partners", href: "/partners/" }, { label: "About", href: "/about/" }];
+const links = [{ label: "Services", href: "/services/" }, { label: "Work", href: "/work/" }, { label: "About", href: "/about/" }, { label: "Contact", href: "/contact/" }];
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
