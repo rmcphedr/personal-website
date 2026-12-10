@@ -4,7 +4,6 @@ export const site = {
   descriptor: "AI agents and automation for teams",
   email: "rmcphedr@gmail.com",
   bookingUrl: "",
-  location: "Montréal, QC",
   linkedin: "https://linkedin.com/in/ryanmcphedrain",
   github: "https://github.com/rmcphedr",
   resume: "/Resume_RM_04-11-2026.pdf",

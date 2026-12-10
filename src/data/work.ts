@@ -1,46 +1,44 @@
-export const categories = ["All", "Agents", "Automation", "Applications"] as const;
-export type Category = Exclude<(typeof categories)[number], "All">;
-export type Status = "In production" | "Pilot" | "In development" | "Research" | "Hackathon";
-export type WorkItem = {
-  slug: string; published: boolean; title: string; client: string; status: Status; updated: string;
-  summary: string; categories: Category[]; problem: string; built: string[]; stack: string[];
-  result: string; next: string; worksToday: string[]; reliability?: string[];
-};
+export const legalOpportunityEngine = {
+  name: "Legal Opportunity Engine",
+  repository: "https://github.com/rmcphedr/vargas-opportunity-engine",
+  diagram: "/work/legal-opportunity-engine/pipeline-workflow.png",
+  videoPoster: "/work/legal-opportunity-engine/pipeline-sources.png",
+  evaluationScreenshot: "/work/legal-opportunity-engine/opportunity-evaluation.png",
+  outreachDraftScreenshot: "/work/legal-opportunity-engine/editable-outreach-draft.png",
+  video: "/work/legal-opportunity-engine/pipeline-ui.mp4",
+} as const;
 
-export const work: WorkItem[] = [
-  {
-    slug: "ba-lead-discovery", published: true, title: "Lead and source discovery for a staffing team", client: "A brand-ambassador staffing company", status: "In development", updated: "Dec 2026",
-    summary: "A pipeline to find, enrich and rank potential clients and sources, with human review before outreach.",
-    categories: ["Agents", "Automation"], problem: "Lead research happens across scattered sources. Finding and qualifying useful opportunities by hand is slow and hard to repeat.",
-    built: ["Collect candidate sources and leads on a schedule", "Enrich and de-duplicate records in PostgreSQL", "Compare lead-generation strategies", "Present outreach candidates for human approval"],
-    stack: ["Python", "FastAPI", "PostgreSQL", "LLMs", "Apify"], reliability: ["Nothing is sent without human approval"],
-    result: "Not measured yet.", next: "Validate the pipeline with the team and measure which leads they judge useful.", worksToday: ["Discovery and enrichment pipeline under development", "Review step designed into the outreach flow"],
-  },
-  {
-    slug: "automation-radar", published: true, title: "Automation Radar", client: "Internal product", status: "In development", updated: "Dec 2026",
-    summary: "A system for collecting and ranking relevant automation opportunities for human review.", categories: ["Agents", "Automation", "Applications"],
-    problem: "Relevant opportunities appear across many sources and become stale quickly. Reading each one manually makes it easy to miss a strong fit.",
-    built: ["Collect postings from permitted sources", "De-duplicate and clean the data", "Extract workflow requirements and score fit with reasons", "Review ranked opportunities in a dashboard before applying by hand"],
-    stack: ["Next.js", "FastAPI", "PostgreSQL", "LLMs"], reliability: ["Human review before any application"],
-    result: "Not measured yet.", next: "Compare ranking with a labelled set of postings and record outcomes by source.", worksToday: ["Opportunity collection and scoring in development"],
-  },
-  {
-    slug: "job-hunter", published: true, title: "Job opportunity scoring", client: "Internal product", status: "In development", updated: "Dec 2026",
-    summary: "A weighted model for ranking job postings with the reasoning visible to the person deciding.", categories: ["Agents", "Automation"],
-    problem: "Skimming large numbers of postings is slow, and a quick first impression is not always consistent.",
-    built: ["Ingest postings", "Assess scope, company, pay, level and fit", "Apply an explicit weighted score", "Show the ranking and reasoning for human review"],
-    stack: ["LLMs", "Weighted scoring"], reliability: ["Does not apply to jobs automatically"],
-    result: "Not measured yet.", next: "Compare its rankings with a manually labelled sample.", worksToday: ["Scoring model in development"],
-  },
-  {
-    slug: "seedline", published: true, title: "Seedline", client: "Own product · Women in AI hackathon", status: "Hackathon", updated: "Dec 2026",
-    summary: "A funding discovery prototype for women entrepreneurs.", categories: ["Agents", "Applications"],
-    problem: "Funding programs are scattered, and comparing eligibility by hand takes time.",
-    built: ["Store opportunity data in PostgreSQL", "Serve it through FastAPI", "Refresh data with Windmill workflows", "Evaluate fit against a founder profile with LLM assistance", "Present opportunities in a Next.js interface"],
-    stack: ["Next.js", "FastAPI", "PostgreSQL", "Windmill", "LLMs"],
-    result: "Not measured yet.", next: "Decide whether to continue the prototype and test usefulness with founders.", worksToday: ["Hackathon prototype"],
-  },
-];
+export const baOpportunityEngine = {
+  name: "BA Opportunity Engine",
+  repository: "https://github.com/rmcphedr/ba-recruiting-engine",
+  commandCenterScreenshot: "/work/ba-opportunity-engine/event-command-center.png",
+  sourceNetworkScreenshot: "/work/ba-opportunity-engine/source-network.png",
+  leadEvidenceScreenshot: "/work/ba-opportunity-engine/lead-evidence.png",
+} as const;
 
-export const publishedWork = work.filter((item) => item.published);
-export const getWork = (slug: string) => publishedWork.find((item) => item.slug === slug);
+export const seedline = {
+  name: "Seedline",
+  repository: "https://github.com/rmcphedr/seedline",
+  explorerScreenshot: "/work/seedline/opportunity-explorer.png",
+  videoPoster: "/work/seedline/decide-poster.jpg",
+  video: "/work/seedline/decide-workflow.mp4",
+  systemFlow: "/work/seedline/system-flow.png",
+} as const;
+
+export const legalWorkMedia = [
+  { kind: "video", title: "Pipeline walkthrough", description: "A 16-second tour of the operator interface.", detail: "This shows interface stages in a client-neutral preview, without a live provider run or message delivery.", thumbnail: legalOpportunityEngine.videoPoster, src: legalOpportunityEngine.video, alt: "Legal opportunity pipeline interface preview" },
+  { kind: "image", title: "Opportunity evaluation", description: "Scores, qualifying reasons, and evidence in one view.", detail: "A fictional in-house counsel role with its policy reasons, supporting evidence, and assessment history.", thumbnail: legalOpportunityEngine.evaluationScreenshot, src: legalOpportunityEngine.evaluationScreenshot, alt: "Opportunity evaluation showing a qualified counsel role, policy reasons, supporting evidence, and assessment history" },
+  { kind: "image", title: "Editable outreach draft", description: "A ranked queue beside a draft the operator controls.", detail: "A fictional company opportunity with an editable message and manual save and record-sent actions.", thumbnail: legalOpportunityEngine.outreachDraftScreenshot, src: legalOpportunityEngine.outreachDraftScreenshot, alt: "Ranked company opportunities beside an editable email draft with manual save and record-sent actions" },
+] as const;
+
+export const baWorkMedia = [
+  { kind: "image", title: "Event command center", description: "Staffing need, search activity, and the next leads to review.", detail: "A dashboard preview for a fictional event. The counts and completed runs are sample data saved locally in the browser.", thumbnail: baOpportunityEngine.commandCenterScreenshot, src: baOpportunityEngine.commandCenterScreenshot, alt: "BA recruiting dashboard showing an event's staffing need, discovery activity, and lead pipeline" },
+  { kind: "image", title: "Reusable source network", description: "Local communities and pages organized for future searches.", detail: "The source directory tracks qualification, audience, activity, and lead links in a fictional local demo. Metrics do not refresh automatically.", thumbnail: baOpportunityEngine.sourceNetworkScreenshot, src: baOpportunityEngine.sourceNetworkScreenshot, alt: "Source directory showing local recruiting communities with qualification and activity information" },
+  { kind: "image", title: "Lead evidence", description: "A candidate profile tied back to its source and search query.", detail: "The fictional example shows why a lead surfaced, the source page, and its discovery run. It is a review interface, not a verified candidate placement.", thumbnail: baOpportunityEngine.leadEvidenceScreenshot, src: baOpportunityEngine.leadEvidenceScreenshot, alt: "Lead detail showing discovery evidence, source page, search query, and contact paths" },
+] as const;
+
+export const seedlineWorkMedia = [
+  { kind: "image", title: "Funding explorer", description: "Reviewed programs gathered in one searchable place.", detail: "A local demo capture of the public explorer. Listings show the recorded program details at the time of capture; founders still check current terms with the funder.", thumbnail: seedline.explorerScreenshot, src: seedline.explorerScreenshot, alt: "Seedline funding explorer with search filters and published opportunity cards" },
+  { kind: "video", label: "VIDEO / 18 SEC", title: "From match to decision", description: "An 18-second walkthrough of ranking and a sourced eligibility question.", detail: "The local demo shows a fictional founder reviewing ranked matches, answering a focused question, and confirming a profile update. It does not submit an application.", thumbnail: seedline.videoPoster, src: seedline.video, alt: "Seedline walkthrough showing funding recommendations and a founder-confirmed profile answer" },
+  { kind: "image", label: "SYSTEM MAP", title: "System flow", description: "How reviewed funding facts meet confirmed founder information.", detail: "The implementation map shows the separate funding-catalog and founder journeys. Source-backed program facts are reviewed before publication; profile suggestions require founder confirmation.", thumbnail: seedline.systemFlow, src: seedline.systemFlow, alt: "Seedline system flow from funding source discovery and human verification to founder profile matching and next steps" },
+] as const;
