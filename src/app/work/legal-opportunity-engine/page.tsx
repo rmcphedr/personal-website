@@ -37,7 +37,7 @@ export default function WorkPage() {
           <a href={legalOpportunityEngine.repository} target="_blank" rel="noopener noreferrer" className="button button-primary">View the repository <ArrowUpRight size={18}/></a>
           <a href="#workflow" className="button button-outline">Explore the workflow <ArrowUpRight size={18}/></a>
         </div>
-        <p className="opportunity-intro-note">Ready for production · Full-stack application · Human-reviewed outreach</p>
+        <p className="opportunity-intro-note">Python · FastAPI · PostgreSQL · Next.js · Apify</p>
       </header>
 
       <section className="opportunity-story consult-section nested" aria-labelledby="opportunity-story-title">
@@ -52,7 +52,7 @@ export default function WorkPage() {
       </section>
 
       <section className="opportunity-product consult-section nested" aria-labelledby="product-title">
-        <div className="consult-heading"><span className="eyebrow">REAL PRODUCT UI</span><h2 id="product-title">Inside the operator dashboard.</h2><p>Actual interface captures using fictional example opportunities show how an operator evaluates a role and prepares outreach.</p></div>
+        <div className="consult-heading"><span className="eyebrow">REAL PRODUCT UI</span><h2 id="product-title">Inside the operator dashboard.</h2><p>Interface captures show how an operator evaluates a role and prepares outreach. The displayed records use sample data.</p></div>
         <WorkMediaGallery media={legalWorkMedia}/>
       </section>
 

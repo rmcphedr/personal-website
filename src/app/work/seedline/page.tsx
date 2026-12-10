@@ -28,7 +28,7 @@ export default function SeedlinePage() {
         <h1>Seedline.</h1>
         <p>Helping founders spend less time hunting for funding and more time building the work that funding could make possible.</p>
         <div className="opportunity-actions"><a href={seedline.repository} target="_blank" rel="noopener noreferrer" className="button button-primary">View the repository <ArrowUpRight size={18}/></a><a href="#workflow" className="button button-outline">Explore the workflow <ArrowUpRight size={18}/></a></div>
-        <p className="opportunity-intro-note">Working demo · Reviewed funding records · Founder-confirmed profile</p>
+        <p className="opportunity-intro-note">Python · FastAPI · PostgreSQL · Next.js · Windmill</p>
       </header>
 
       <section className="opportunity-story consult-section nested" aria-labelledby="seedline-story-title">

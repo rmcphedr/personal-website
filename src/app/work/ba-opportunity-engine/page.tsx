@@ -28,7 +28,7 @@ export default function BaOpportunityEnginePage() {
         <h1>BA Opportunity Engine.</h1>
         <p>Helping staffing teams find a way into an unfamiliar local market when a brand ambassador brief arrives with little notice.</p>
         <div className="opportunity-actions"><a href={baOpportunityEngine.repository} target="_blank" rel="noopener noreferrer" className="button button-primary">View the repository <ArrowUpRight size={18}/></a><a href="#workflow" className="button button-outline">Explore the workflow <ArrowUpRight size={18}/></a></div>
-        <p className="opportunity-intro-note">Working prototype · Event-led sourcing · Human-reviewed leads</p>
+        <p className="opportunity-intro-note">TypeScript · Node.js · Trigger.dev · Sourcing strategy</p>
       </header>
 
       <section className="opportunity-story consult-section nested" aria-labelledby="ba-story-title">
@@ -47,7 +47,7 @@ export default function BaOpportunityEnginePage() {
       </section>
 
       <section className="opportunity-product consult-section nested" aria-labelledby="ba-product-title">
-        <div className="consult-heading"><span className="eyebrow">OPERATOR DASHBOARD PREVIEW</span><h2 id="ba-product-title">A place to act on the search.</h2><p>These are captures of the working dashboard preview with fictional events, sources, and people. The interface illustrates the intended operator flow; live multi-channel discovery and automatic outreach are not connected.</p></div>
+        <div className="consult-heading"><span className="eyebrow">OPERATOR DASHBOARD PREVIEW</span><h2 id="ba-product-title">A place to act on the search.</h2><p>These dashboard captures use sample events, sources, and people. The interface illustrates the intended operator flow; live multi-channel discovery and automatic outreach are not connected.</p></div>
         <WorkMediaGallery media={baWorkMedia}/>
       </section>
 

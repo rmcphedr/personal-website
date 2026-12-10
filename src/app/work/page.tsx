@@ -17,34 +17,31 @@ const projects = [
     href: "/work/legal-opportunity-engine/",
     number: "01",
     name: legalOpportunityEngine.name,
-    status: "Ready for production",
     description: "A reviewable pipeline that helps a legal recruiter find in-house roles, qualify technology companies, and identify the right hiring contacts.",
     image: legalOpportunityEngine.evaluationScreenshot,
     alt: "Legal opportunity dashboard with a scored role and supporting evidence",
-    caption: "OPPORTUNITY EVALUATION / FICTIONAL EXAMPLE",
-    tags: ["Legal recruiting", "Opportunity research", "Human review"],
+    caption: "OPPORTUNITY EVALUATION",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Next.js", "Apify", "Scoring logic"],
   },
   {
     href: "/work/ba-opportunity-engine/",
     number: "02",
     name: baOpportunityEngine.name,
-    status: "Working prototype",
     description: "An event-led sourcing system for staffing agencies that need to build a local brand ambassador pipeline on short notice.",
     image: baOpportunityEngine.commandCenterScreenshot,
     alt: "BA recruiting event dashboard preview",
-    caption: "EVENT COMMAND CENTER / FICTIONAL DEMO DATA",
-    tags: ["Event staffing", "Local sourcing", "Reusable networks"],
+    caption: "EVENT COMMAND CENTER",
+    tags: ["TypeScript", "Node.js", "Trigger.dev", "Sourcing strategy"],
   },
   {
     href: "/work/seedline/",
     number: "03",
     name: seedline.name,
-    status: "Working demo",
     description: "A funding explorer and founder workspace that brings scattered programs together and helps people assess which opportunities deserve their time.",
     image: seedline.videoPoster,
-    alt: "Seedline funding recommendations for a fictional founder",
-    caption: "FUNDING RECOMMENDATIONS / LOCAL DEMO",
-    tags: ["Funding discovery", "Founder matching", "Source evidence"],
+    alt: "Seedline funding recommendations dashboard",
+    caption: "FUNDING RECOMMENDATIONS",
+    tags: ["Python", "FastAPI", "PostgreSQL", "Next.js", "Windmill", "Source verification"],
   },
 ] as const;
 
@@ -55,7 +52,7 @@ export default function WorkPage() {
       <section className="consult-section nested" aria-label="Case studies">
         <div className="project-grid">{projects.map((project) => <Link className="project-card" href={project.href} key={project.name}>
           <span className="project-card-visual"><Image src={project.image} alt={project.alt} width={1680} height={1050} sizes="(max-width: 800px) 100vw, 50vw"/><span>{project.caption}</span></span>
-          <span className="project-card-body"><span className="project-card-top"><span className="eyebrow">CASE STUDY / {project.number}</span><span className="status-chip">{project.status}</span></span><strong>{project.name}</strong><span className="project-card-description">{project.description}</span><span className="project-card-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</span><span className="project-card-link">Explore the case study <ArrowUpRight size={18}/></span></span>
+          <span className="project-card-body"><span className="eyebrow">CASE STUDY / {project.number}</span><strong>{project.name}</strong><span className="project-card-description">{project.description}</span><span className="project-card-tools-label">TOOLS &amp; METHODS</span><span className="project-card-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</span><span className="project-card-link">Explore the case study <ArrowUpRight size={18}/></span></span>
         </Link>)}</div>
       </section>
     </div></div>
