@@ -1,59 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Download, Github, Linkedin } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { ContactStrip } from "@/components/contact-strip";
-import { profileLinks } from "@/data/profile-links";
-
-export const metadata: Metadata = {
-  title: "About",
-  description: "Learn about Ryan McPhedrain’s journey from neuroscience research to applied AI engineering and independent consulting.",
-  openGraph: {
-    title: "About | Ryan McPhedrain",
-    description: "From neuroscience research to useful AI systems.",
-  },
-};
-
-export default function AboutPage() {
-  return <>
-    <div className="page-wrap about-page">
-      <div className="shell">
-        <div className="page-intro">
-          <span className="eyebrow"><span className="section-index">02</span> ABOUT RYAN</span>
-          <div className="page-intro-grid">
-            <h1>Science as a<br/><em>way of seeing.</em></h1>
-            <p>I’m a neuroscientist turned AI engineer, drawn to the space between complex research questions and practical systems that help people.</p>
-          </div>
-        </div>
-        <div className="about-main">
-          <div className="portrait-placeholder portrait-photo-frame">
-            <Image src="/ryan-mcphedrain-portrait.jpg" alt="Portrait of Ryan McPhedrain" width={461} height={567} className="portrait-photo" sizes="(max-width: 620px) 100vw, 40vw" />
-            <span className="portrait-label">RYAN MCPHEDRAIN / PROFILE</span>
-          </div>
-          <div className="about-story">
-            <span className="eyebrow">A PATH THROUGH RESEARCH AND BUILDING</span>
-            <h2>From understanding systems to <em>building them.</em></h2>
-            <p>My training began in neuroscience. I earned a PhD at McGill University and the Montreal Neurological Institute, then continued as a postdoctoral researcher at Mila and McGill University.</p>
-            <p>That work taught me how to reason through uncertainty, analyze complex neuroimaging data, and communicate findings across disciplines. It also made me deeply interested in the tools we use to turn information into insight.</p>
-            <p>Today, I bring that research mindset to applied AI. I build applications, agentic workflows, automation systems, and data-driven tools—always with an eye on the people and decisions they support.</p>
-            <p>As an independent consultant, I’m interested in collaborating on problems where careful analysis and pragmatic engineering can make a real difference.</p>
-            <div className="about-resource-list">
-              <span className="eyebrow">CONNECT / RESOURCES</span>
-              <a className="resource-row resource-link" href={profileLinks.resume} download="Resume_RM_04-11-2026.pdf"><Download size={18}/><span>Download résumé</span><ArrowUpRight size={16}/></a>
-              <a className="resource-row resource-link" href={profileLinks.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={18}/><span>LinkedIn</span><ArrowUpRight size={16}/></a>
-              <a className="resource-row resource-link" href={profileLinks.github} target="_blank" rel="noopener noreferrer"><Github size={18}/><span>GitHub</span><ArrowUpRight size={16}/></a>
-            </div>
-          </div>
-        </div>
-        <section className="about-principles">
-          <div className="principles-heading"><span className="eyebrow">HOW I WORK</span><h2>A few things I bring<br/>to the table<span className="accent-period">.</span></h2></div>
-          <div className="principles-grid">
-            <div><span>01 /</span><h3>Scientific rigor</h3><p>Frame the right question, examine the evidence, and stay willing to revise the answer.</p></div>
-            <div><span>02 /</span><h3>Technical depth</h3><p>Move comfortably between data analysis, machine learning, application design, and implementation.</p></div>
-            <div><span>03 /</span><h3>Practical focus</h3><p>Build for real workflows and meaningful decisions, with clarity at every step.</p></div>
-          </div>
-        </section>
-      </div>
-    </div>
-    <ContactStrip/>
-  </>;
-}
+export const metadata: Metadata = { title: "About", description: "Ryan McPhedrain is a PhD neuroscientist and former Mila postdoctoral researcher building AI agents and automation in Montréal.", alternates: { canonical: "/about/" }, openGraph: { title: "About | Ryan McPhedrain", description: "From neuroscience research to practical AI engineering.", url: "/about/", images: ["/og.png"] } };
+export default function AboutPage() { return <><div className="page-wrap consult-page"><div className="shell"><header className="consult-page-intro"><span className="eyebrow">ABOUT RYAN</span><h1>Research habits. Practical engineering.</h1><p>I use a scientist's habit of testing assumptions to build AI systems people can actually use.</p></header><div className="about-new"><div className="portrait-placeholder portrait-photo-frame"><Image src="/ryan-mcphedrain-portrait.jpg" alt="Portrait of Ryan McPhedrain" width={461} height={567} className="portrait-photo" sizes="(max-width: 620px) 100vw, 40vw"/><span className="portrait-label">RYAN MCPHEDRAIN</span></div><div><span className="eyebrow">FROM RESEARCH TO BUILDING</span><h2>Messy data taught me to ask better questions.</h2><p>I earned a PhD in neuroscience at McGill University and the Montreal Neurological Institute, then worked as a postdoctoral researcher at Mila and McGill.</p><p>That work meant making sense of noisy data, checking what the evidence supports and explaining results clearly. I bring those same habits to AI agents, applications and automation workflows.</p><p>Today I work independently with teams that need a workflow built well and handed over clearly.</p><Link href="/contact/#book" className="text-link">Talk about your workflow <ArrowUpRight size={17}/></Link></div></div><section className="consult-section nested"><span className="eyebrow">HOW I WORK</span><h2>Three useful habits.</h2><div className="consult-grid three"><div className="consult-card"><h3>Define success first</h3><p>Agree on a test using examples from the real workflow.</p></div><div className="consult-card"><h3>Keep people in the loop</h3><p>Use human review where an incorrect output could cost time or money.</p></div><div className="consult-card"><h3>Leave you with something you own</h3><p>Build in your accounts and explain how the system works.</p></div></div></section><section id="research" className="consult-section nested research-block"><span className="eyebrow">RESEARCH BACKGROUND</span><h2>Brain connectivity research.</h2><p>My neuroscience work examined functional connectivity and hemispheric asymmetry in fMRI data, using computational and statistical methods to study brain networks.</p></section><section className="consult-section nested"><span className="eyebrow">TOOLS &amp; CURRENT WORK</span><h2>Where I build now.</h2><p className="section-lede">Python, FastAPI, PostgreSQL, Next.js, LLM workflows and data analysis. Current projects include lead discovery for a staffing team and internal opportunity-scoring tools.</p><Link href="/work/" className="text-link">See the work <ArrowUpRight size={17}/></Link></section></div></div><ContactStrip/></>; }
